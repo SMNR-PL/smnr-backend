@@ -6,52 +6,41 @@
     <title>Digital Clock</title>
     <style>
         body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #121212;
-            color: #FFD700;
-            font-family: 'Arial', sans-serif;
-        }
-        .clock-container {
+            font-family: Arial, sans-serif;
+            background-color: #000;
+            color: gold;
             text-align: center;
-            border: 2px solid #FFD700;
-            padding: 20px;
-            border-radius: 10px;
-            background-color: rgba(0, 0, 0, 0.7);
         }
-        .time {
-            font-size: 3em;
+        .clock {
+            font-size: 48px;
         }
-        #timezone {
-            margin-top: 20px;
-            font-size: 1.5em;
+        .currency {
+            font-size: 30px;
         }
     </style>
 </head>
 <body>
-    <div class="clock-container">
-        <div class="time" id="time"></div>
-        <div id="timezone"></div>
-    </div>
+    <div class="branding">SMNR Protection & Logistics</div>
+    <div class="clock" id="clock"></div>
+    <div class="currency" id="currency"></div>
 
     <script>
-        function updateTime() {
-            const now = new Date();
-            const options = { 
-                timeZone: 'UTC', 
-                hour: '2-digit', 
-                minute: '2-digit', 
-                second: '2-digit', 
-                hour12: false 
-            };
-            const utcString = now.toLocaleTimeString('en-US', options);
-            document.getElementById('time').innerText = utcString;
-            document.getElementById('timezone').innerText = 'UTC';
+        function updateClock() {
+            const options = { timeZone: 'Europe/London', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const formatter = new Intl.DateTimeFormat([], options);
+            const now = formatter.format(new Date());
+            document.getElementById('clock').textContent = now;
         }
-        setInterval(updateTime, 1000);
-        updateTime();
+
+        function updateCurrency() {
+            const number = 123456.78; // Example amount
+            const formattedCurrency = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(number);
+            document.getElementById('currency').textContent = formattedCurrency;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+        updateCurrency();
     </script>
 </body>
 </html>
